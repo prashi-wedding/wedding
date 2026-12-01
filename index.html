@@ -131,37 +131,12 @@
 </head>
 <body class="font-sans mandala-bg antialiased selection:bg-maroon-800 selection:text-ivory-50">
 
-    <nav class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-ivory-50/85 backdrop-blur-md border-b border-gold-400/30">
+    <!-- Floating Music & Quick Navigation Bar -->
+<nav class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-ivory-50/85 backdrop-blur-md border-b border-gold-400/30">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        
-        <!-- Left: Couple Name & Action Pills -->
-        <div class="flex items-center gap-3 sm:gap-4">
-            <a href="#top" class="font-serif text-lg sm:text-xl font-semibold text-maroon-800 tracking-wide">
-                Prakhar & Rashi
-            </a>
-            <div class="hidden sm:flex items-center gap-2">
-                <button onclick="downloadICS()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-ivory-100 hover:bg-ivory-200 text-maroon-800 border border-gold-400/60 transition-all shadow-sm active:scale-95" title="Save to Calendar">
-                    <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-gold-600"></i>
-                    <span>Save Date</span>
-                </button>
-                <a href="#rsvp" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-maroon-800 hover:bg-maroon-900 text-ivory-50 border border-gold-400/50 transition-all shadow-sm active:scale-95">
-                    <span>RSVP</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- Center: Desktop Links -->
-        <div class="hidden lg:flex items-center gap-7 text-xs uppercase tracking-[0.2em] font-medium text-maroon-900/80">
-            <a href="#invocation" class="hover:text-gold-600 transition-colors">Blessings</a>
-            <a href="#countdown" class="hover:text-gold-600 transition-colors">Muhurat</a>
-            <a href="#itinerary" class="hover:text-gold-600 transition-colors">Celebrations</a>
-            <a href="#venue" class="hover:text-gold-600 transition-colors">Venue</a>
-            <a href="#rsvp" class="hover:text-gold-600 transition-colors">RSVP & Blessings</a>
-        </div>
-
-        <!-- Top Right: Custom Royal SVG Logo -->
-        <a href="#top" aria-label="Prakhar and Rashi Wedding Crest" class="flex items-center gap-2 group">
-            <img src="logo.svg" alt="Prakhar & Rashi Logo" class="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+        <!-- SVG Logo Only (Left Position) -->
+        <a href="#top" aria-label="Prakhar and Rashi Wedding Home" class="flex items-center group">
+            <svg class="w-10 h-10 shrink-0 transition-transform duration-300 group-hover:scale-105 drop-shadow-sm" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <linearGradient id="royalGold" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="#9A741B"/>
@@ -169,22 +144,40 @@
                         <stop offset="100%" stop-color="#B89028"/>
                     </linearGradient>
                 </defs>
-                <!-- Outer Scalloped Mandala Ring -->
+                <!-- Outer Royal Emblem -->
                 <circle cx="40" cy="40" r="36" fill="#640D14" stroke="url(#royalGold)" stroke-width="2.5"/>
-                <circle cx="40" cy="40" r="31" stroke="#E6C88A" stroke-width="0.9" stroke-dasharray="3 2.5"/>
-                <!-- Decorative Lotus Petals (Top & Bottom) -->
-                <path d="M40 10 C43 15, 43 18, 40 20 C37 18, 37 15, 40 10 Z" fill="#D4AF37"/>
-                <path d="M40 70 C43 65, 43 62, 40 60 C37 62, 37 65, 40 70 Z" fill="#D4AF37"/>
-                <!-- Side Diamond Accents -->
-                <polygon points="12,40 15,37 18,40 15,43" fill="#D4AF37"/>
-                <polygon points="62,40 65,37 68,40 65,43" fill="#D4AF37"/>
-                <!-- Interlocking Royal Monogram -->
-                <text x="40" y="45" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="21" letter-spacing="0.5" fill="url(#royalGold)">
-                    P&R
-                </text>
+                <circle cx="40" cy="40" r="30" stroke="#E6C88A" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+                <!-- Sacred Lotus Motif -->
+                <path d="M40 16 C45 26, 46 34, 40 44 C34 34, 35 26, 40 16 Z" fill="url(#royalGold)"/>
+                <path d="M40 44 C32 37, 24 31, 21 24 C29 25, 36 33, 40 44 Z" fill="#D4AF37" opacity="0.9"/>
+                <path d="M40 44 C48 37, 56 31, 59 24 C51 25, 44 33, 40 44 Z" fill="#D4AF37" opacity="0.9"/>
+                <path d="M40 46 C30 43, 20 41, 16 37 C23 35, 32 39, 40 46 Z" fill="#E6C88A" opacity="0.8"/>
+                <path d="M40 46 C50 43, 60 41, 64 37 C57 35, 48 39, 40 46 Z" fill="#E6C88A" opacity="0.8"/>
+                <!-- Lotus Base & Tilak Accent -->
+                <path d="M27 52 Q40 58 53 52 Q40 54 27 52 Z" fill="url(#royalGold)"/>
+                <circle cx="40" cy="60" r="2.2" fill="#E6C88A"/>
             </svg>
         </a>
 
+        <!-- Desktop Links (Center Position) -->
+        <div class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.2em] font-medium text-maroon-900/80">
+            <a href="#invocation" class="hover:text-gold-600 transition-colors">Blessings</a>
+            <a href="#countdown" class="hover:text-gold-600 transition-colors">Muhurat</a>
+            <a href="#itinerary" class="hover:text-gold-600 transition-colors">Celebrations</a>
+            <a href="#venue" class="hover:text-gold-600 transition-colors">Venue</a>
+            <a href="#rsvp" class="hover:text-gold-600 transition-colors">RSVP & Blessings</a>
+        </div>
+
+        <!-- Action Pill (Right Position) -->
+        <div class="flex items-center gap-2 sm:gap-3">
+            <button onclick="downloadICS()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium bg-ivory-100 hover:bg-ivory-200 text-maroon-800 border border-gold-400/60 transition-all shadow-sm active:scale-95" title="Save to Calendar">
+                <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-gold-600"></i>
+                <span>Save Date</span>
+            </button>
+            <a href="#rsvp" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-maroon-800 hover:bg-maroon-900 text-ivory-50 border border-gold-400/50 transition-all shadow-sm active:scale-95">
+                <span>RSVP</span>
+            </a>
+        </div>
     </div>
 </nav>
     <!-- HERO SECTION -->
