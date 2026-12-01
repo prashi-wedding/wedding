@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prakhar & Rashi — Royal Marwari Wedding Invitation</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Playfair Display, Plus Jakarta Sans & Rozha One -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Rozha+One&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: {
+                            50: '#FDFBF7',
+                            100: '#FAF5EB',
+                            200: '#F3E9D6',
+                            300: '#E8D6B7',
+                        },
+                        maroon: {
+                            700: '#801824',
+                            800: '#640D14',
+                            900: '#4A080D',
+                            950: '#2E0407',
+                        },
+                        gold: {
+                            300: '#E6C88A',
+                            400: '#D4AF37',
+                            500: '#B89028',
+                            600: '#9A741B',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+                        display: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        hindi: ['"Rozha One"', 'serif'],
+                    },
+                    backgroundImage: {
+                        'royal-gradient': 'linear-gradient(135deg, #640D14 0%, #4A080D 50%, #2E0407 100%)',
+                        'gold-shimmer': 'linear-gradient(90deg, #B89028 0%, #E6C88A 50%, #B89028 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Royal Styling & Subtle Animations */
+        body {
+            background-color: #FDFBF7;
+            color: #2E0407;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Mandala Background Texture */
+        .mandala-bg {
+            background-image: radial-gradient(rgba(184, 144, 40, 0.08) 1px, transparent 1px),
+                              radial-gradient(rgba(100, 13, 20, 0.04) 1px, #FDFBF7 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* Royal Arch Frame */
+        .royal-arch {
+            border-radius: 9999px 9999px 16px 16px;
+        }
+
+        /* Brushed Gold Text Effect */
+        .text-gold-foil {
+            background: linear-gradient(135deg, #9A741B 0%, #D4AF37 35%, #F0D999 50%, #B89028 75%, #8A6614 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Slow Mandala Rotation */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 60s linear infinite;
+        }
+
+        /* Reveal on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF5EB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B89028;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #640D14;
+        }
+
+        /* Ornate Corner Border */
+        .ornate-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 12px 36px -10px rgba(74, 8, 13, 0.08);
+        }
+    </style>
+</head>
+<body class="font-sans mandala-bg antialiased selection:bg-maroon-800 selection:text-ivory-50">
+
+    <!-- Floating Music & Quick Navigation Bar -->
+    <nav class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-ivory-50/85 backdrop-blur-md border-b border-gold-400/30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Monogram -->
+            <a href="#top" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-full border border-gold-500 flex items-center justify-center bg-maroon-800 text-gold-300 font-serif font-semibold text-base tracking-wider shadow-sm group-hover:scale-105 transition-transform">
+                    P&R
+                </div>
+                <span class="font-serif text-lg font-semibold text-maroon-800 tracking-wide hidden sm:inline">Prakhar & Rashi</span>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.2em] font-medium text-maroon-900/80">
+                <a href="#invocation" class="hover:text-gold-600 transition-colors">Blessings</a>
+                <a href="#countdown" class="hover:text-gold-600 transition-colors">Muhurat</a>
+                <a href="#itinerary" class="hover:text-gold-600 transition-colors">Celebrations</a>
+                <a href="#venue" class="hover:text-gold-600 transition-colors">Venue</a>
+                <a href="#rsvp" class="hover:text-gold-600 transition-colors">RSVP & Blessings</a>
+            </div>
+
+            <!-- Action Pill -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="downloadICS()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium bg-ivory-100 hover:bg-ivory-200 text-maroon-800 border border-gold-400/60 transition-all shadow-sm active:scale-95" title="Save to Calendar">
+                    <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-gold-600"></i>
+                    <span>Save Date</span>
+                </button>
+                <a href="#rsvp" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-maroon-800 hover:bg-maroon-900 text-ivory-50 border border-gold-400/50 transition-all shadow-sm active:scale-95">
+                    <span>RSVP</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="top" class="relative min-h-screen pt-24 pb-16 px-4 sm:px-6 flex flex-col items-center justify-center text-center overflow-hidden">
+        <!-- Decorative Rotating Background Mandala SVG -->
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.06]">
+            <svg class="w-[650px] h-[650px] sm:w-[880px] sm:h-[880px] animate-spin-slow text-maroon-800" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="95" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 2"/>
+                <circle cx="100" cy="100" r="82" stroke="currentColor" stroke-width="0.8"/>
+                <circle cx="100" cy="100" r="65" stroke="currentColor" stroke-width="0.5"/>
+                <circle cx="100" cy="100" r="45" stroke="currentColor" stroke-width="0.8"/>
+                <!-- Lotus Petals Ring -->
+                <g stroke="currentColor" stroke-width="0.6">
+                    <path d="M100 5 C108 25, 108 35, 100 45 C92 35, 92 25, 100 5 Z"/>
+                    <path d="M100 195 C108 175, 108 165, 100 155 C92 165, 92 175, 100 195 Z"/>
+                    <path d="M5 100 C25 92, 35 92, 45 100 C35 108, 25 108, 5 100 Z"/>
+                    <path d="M195 100 C175 92, 165 92, 155 100 C165 108, 175 108, 195 100 Z"/>
+                    <path d="M32.8 32.8 C52 42, 60 50, 61.1 61.1 C50 60, 42 52, 32.8 32.8 Z"/>
+                    <path d="M167.2 167.2 C148 158, 140 150, 138.9 138.9 C150 140, 158 148, 167.2 167.2 Z"/>
+                    <path d="M167.2 32.8 C158 52, 150 60, 138.9 61.1 C140 50, 148 42, 167.2 32.8 Z"/>
+                    <path d="M32.8 167.2 C42 148, 50 140, 61.1 138.9 C60 150, 52 158, 32.8 167.2 Z"/>
+                </g>
+                <polygon points="100,18 182,100 100,182 18,100" stroke="currentColor" stroke-width="0.5" fill="none"/>
+                <polygon points="42,42 158,42 158,158 42,158" stroke="currentColor" stroke-width="0.5" fill="none"/>
+            </svg>
+        </div>
+
+        <!-- Royal Framed Invitation Card -->
+        <div class="relative z-10 w-full max-w-2xl mx-auto ornate-card royal-arch px-6 py-12 sm:px-14 sm:py-16 border-2 border-gold-400/60 shadow-2xl">
+            <!-- Inner Thin Gold Line -->
+            <div class="absolute inset-2.5 sm:inset-3.5 royal-arch border border-gold-400/35 pointer-events-none"></div>
+
+            <!-- Sacred Invocation -->
+            <div class="flex flex-col items-center mb-6">
+                <!-- Lotus / Tilak Emblem -->
+                <svg class="w-12 h-12 text-maroon-800 mb-2" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M32 10C32 10 38 22 38 30C38 34.4183 35.3137 38 32 38C28.6863 38 26 34.4183 26 30C26 22 32 10 32 10Z" fill="#D4AF37" fill-opacity="0.25" stroke="#801824" stroke-width="1.5"/>
+                    <path d="M26 31C20 26 13 27 11 29C14 35 21 38 27 37" stroke="#801824" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M38 31C44 26 51 27 53 29C50 35 43 38 37 37" stroke="#801824" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M21 38C15 39 11 43 11 45C17 47 24 45 29 41" stroke="#B89028" stroke-width="1.3" stroke-linecap="round"/>
+                    <path d="M43 38C49 39 53 43 53 45C47 47 40 45 35 41" stroke="#B89028" stroke-width="1.3" stroke-linecap="round"/>
+                    <path d="M18 50H46" stroke="#B89028" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle cx="32" cy="54" r="2" fill="#801824"/>
+                </svg>
+                <p class="text-xs sm:text-sm uppercase tracking-[0.35em] font-semibold text-maroon-800">
+                    ॥ Jai Shri Krishna ॥
+                </p>
+            </div>
+
+            <!-- Hosting Families Intro -->
+            <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-gold-600 font-medium mb-3">
+                Together with their families
+            </p>
+            <p class="font-serif italic text-lg sm:text-xl text-maroon-900/90 max-w-md mx-auto mb-8 leading-relaxed">
+                The <span class="font-semibold text-maroon-800">Bagri</span> &amp; <span class="font-semibold text-maroon-800">Rajdev</span> Families cordially solicit your gracious presence &amp; blessings on the auspicious occasion of the wedding of
+            </p>
+
+            <!-- Couple Names -->
+            <div class="my-6 sm:my-8">
+                <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-maroon-800 leading-none">
+                    Prakhar
+                </h1>
+                <p class="text-xs sm:text-sm uppercase tracking-[0.3em] text-gold-600 font-semibold mt-1.5">
+                    Bagri
+                </p>
+
+                <!-- Ornate Ampersand Divider -->
+                <div class="flex items-center justify-center gap-4 my-4">
+                    <span class="h-[1px] w-14 sm:w-20 bg-gradient-to-r from-transparent to-gold-500"></span>
+                    <span class="font-serif italic text-3xl sm:text-4xl text-gold-foil font-semibold">&amp;</span>
+                    <span class="h-[1px] w-14 sm:w-20 bg-gradient-to-l from-transparent to-gold-500"></span>
+                </div>
+
+                <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-maroon-800 leading-none">
+                    Rashi
+                </h1>
+                <p class="text-xs sm:text-sm uppercase tracking-[0.3em] text-gold-600 font-semibold mt-1.5">
+                    Rajdev
+                </p>
+            </div>
+
+            <!-- Date & Venue Highlight Pill -->
+            <div class="mt-9 pt-7 border-t border-gold-400/40 flex flex-col items-center">
+                <div class="inline-flex items-center gap-3 text-maroon-900 font-serif text-xl sm:text-2xl font-semibold tracking-wide">
+                    <span>March 13 &amp; 14, 2027</span>
+                </div>
+                <p class="mt-2 text-xs sm:text-sm tracking-[0.18em] uppercase text-maroon-800/80 font-medium flex items-center justify-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-gold-600 shrink-0"></i>
+                    <span>Maheshwari Bhawan, Kamal Vihar, Raipur</span>
+                </p>
+
+                <!-- Hero CTA Buttons -->
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                    <button onclick="downloadICS()" class="px-6 py-3 rounded-full bg-maroon-800 hover:bg-maroon-900 text-ivory-50 text-xs sm:text-sm uppercase tracking-[0.16em] font-medium shadow-md hover:shadow-lg transition-all flex items-center gap-2 border border-gold-400/50 active:scale-95">
+                        <i data-lucide="calendar-heart" class="w-4 h-4 text-gold-300"></i>
+                        <span>Save the Date</span>
+                    </button>
+                    <a href="#itinerary" class="px-6 py-3 rounded-full bg-ivory-100 hover:bg-ivory-200 text-maroon-900 text-xs sm:text-sm uppercase tracking-[0.16em] font-medium border border-gold-500/60 transition-all flex items-center gap-2 active:scale-95">
+                        <span>View Celebrations</span>
+                        <i data-lucide="arrow-down" class="w-4 h-4 text-gold-600"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SACRED INVOCATION & HOSTING FAMILIES SECTION -->
+    <section id="invocation" class="py-16 sm:py-24 px-4 sm:px-6 relative">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <!-- Decorative Lotus Divider -->
+            <div class="flex items-center justify-center gap-3 mb-4">
+                <span class="h-[1px] w-12 bg-gold-400"></span>
+                <span class="text-gold-600 text-lg">❖</span>
+                <span class="h-[1px] w-12 bg-gold-400"></span>
+            </div>
+
+            <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-maroon-800 mb-6">
+                A Union Blessed by Tradition &amp; Love
+            </h2>
+
+            <p class="font-serif italic text-xl sm:text-2xl text-maroon-900/85 max-w-2xl mx-auto leading-relaxed mb-12">
+                “Two souls, two families, one sacred journey bound in timeless Marwari heritage and lifelong devotion.”
+            </p>
+
+            <!-- Couple & Families Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 text-center">
+                <!-- Groom Card -->
+                <div class="ornate-card rounded-2xl p-8 sm:p-10 transition-transform duration-300 hover:-translate-y-1">
+                    <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-maroon-800/5 border border-gold-400/60 flex items-center justify-center">
+                        <span class="font-serif text-2xl font-bold text-maroon-800">PB</span>
+                    </div>
+                    <p class="text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold mb-1">The Groom</p>
+                    <h3 class="font-serif text-3xl sm:text-4xl font-bold text-maroon-800 mb-3">Prakhar Bagri</h3>
+                    <div class="w-10 h-[1px] bg-gold-400 mx-auto my-4"></div>
+                    <p class="text-sm text-maroon-900/75 leading-relaxed">
+                        With the warm blessings &amp; hospitality of the<br>
+                        <span class="font-semibold text-maroon-900 text-base">Bagri Family</span>
+                    </p>
+                </div>
+
+                <!-- Bride Card -->
+                <div class="ornate-card rounded-2xl p-8 sm:p-10 transition-transform duration-300 hover:-translate-y-1">
+                    <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-maroon-800/5 border border-gold-400/60 flex items-center justify-center">
+                        <span class="font-serif text-2xl font-bold text-maroon-800">RR</span>
+                    </div>
+                    <p class="text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold mb-1">The Bride</p>
+                    <h3 class="font-serif text-3xl sm:text-4xl font-bold text-maroon-800 mb-3">Rashi Rajdev</h3>
+                    <div class="w-10 h-[1px] bg-gold-400 mx-auto my-4"></div>
+                    <p class="text-sm text-maroon-900/75 leading-relaxed">
+                        With the warm blessings &amp; hospitality of the<br>
+                        <span class="font-semibold text-maroon-900 text-base">Rajdev Family</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE COUNTDOWN BANNER (Royal Maroon & Gold) -->
+    <section id="countdown" class="py-16 sm:py-20 px-4 sm:px-6 bg-royal-gradient text-ivory-50 relative overflow-hidden border-y-2 border-gold-400/60">
+        <!-- Subtle Golden Radial Glow -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.14)_0%,transparent_70%)] pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10 reveal">
+            <p class="text-xs uppercase tracking-[0.3em] text-gold-300 font-medium mb-2">Counting Every Moment Until</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory-50 mb-3">
+                The Royal Celebrations Begin
+            </h2>
+            <p class="text-sm sm:text-base text-ivory-200/80 mb-10">
+                Saturday, March 13, 2027 • 10:00 AM IST
+            </p>
+
+            <!-- Countdown Boxes -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 max-w-2xl mx-auto">
+                <div class="bg-maroon-950/60 backdrop-blur-sm border border-gold-400/40 rounded-2xl p-4 sm:p-6 shadow-lg">
+                    <span id="cd-days" class="block font-serif text-4xl sm:text-5xl font-bold text-gold-300">000</span>
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-ivory-200/75 mt-1 block">Days</span>
+                </div>
+                <div class="bg-maroon-950/60 backdrop-blur-sm border border-gold-400/40 rounded-2xl p-4 sm:p-6 shadow-lg">
+                    <span id="cd-hours" class="block font-serif text-4xl sm:text-5xl font-bold text-gold-300">00</span>
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-ivory-200/75 mt-1 block">Hours</span>
+                </div>
+                <div class="bg-maroon-950/60 backdrop-blur-sm border border-gold-400/40 rounded-2xl p-4 sm:p-6 shadow-lg">
+                    <span id="cd-minutes" class="block font-serif text-4xl sm:text-5xl font-bold text-gold-300">00</span>
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-ivory-200/75 mt-1 block">Minutes</span>
+                </div>
+                <div class="bg-maroon-950/60 backdrop-blur-sm border border-gold-400/40 rounded-2xl p-4 sm:p-6 shadow-lg">
+                    <span id="cd-seconds" class="block font-serif text-4xl sm:text-5xl font-bold text-gold-300">00</span>
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-ivory-200/75 mt-1 block">Seconds</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WEDDING ITINERARY (2 DAYS) -->
+    <section id="itinerary" class="py-20 sm:py-28 px-4 sm:px-6 relative">
+        <div class="max-w-5xl mx-auto reveal">
+            <div class="text-center mb-12">
+                <p class="text-xs uppercase tracking-[0.3em] text-gold-600 font-semibold mb-2">Shubh Vivah Karyakram</p>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-maroon-800 mb-4">
+                    Wedding Celebrations
+                </h2>
+                <p class="text-sm sm:text-base text-maroon-900/75 max-w-xl mx-auto">
+                    Join us across two joyous days of devotion, Marwari traditions, music, and sacred vows at Maheshwari Bhawan, Raipur.
+                </p>
+
+                <!-- Interactive Day Filter Tabs -->
+                <div class="mt-8 inline-flex p-1.5 rounded-full bg-ivory-200/80 border border-gold-400/40 shadow-inner">
+                    <button onclick="filterEvents('all')" id="tab-all" class="filter-tab px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-maroon-800 text-ivory-50 shadow-sm">
+                        All Events
+                    </button>
+                    <button onclick="filterEvents('day1')" id="tab-day1" class="filter-tab px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all text-maroon-900 hover:text-maroon-700">
+                        Day 1 • Mar 13
+                    </button>
+                    <button onclick="filterEvents('day2')" id="tab-day2" class="filter-tab px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all text-maroon-900 hover:text-maroon-700">
+                        Day 2 • Mar 14
+                    </button>
+                </div>
+            </div>
+
+            <!-- Events Grid -->
+            <div class="space-y-12">
+                <!-- DAY 1 BLOCK -->
+                <div id="block-day1" class="event-day-block transition-all duration-500">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="px-4 py-1.5 rounded-full bg-maroon-800 text-gold-300 text-xs uppercase tracking-[0.2em] font-semibold">
+                            Day 01
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-maroon-900">
+                            Saturday, March 13, 2027
+                        </h3>
+                        <div class="h-[1px] flex-1 bg-gold-400/50 hidden sm:block"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Event 1.1 -->
+                        <div class="ornate-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-gold-500 transition-all group">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ivory-200 text-maroon-800 text-xs font-semibold">
+                                        <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-600"></i>
+                                        10:00 AM
+                                    </span>
+                                    <div class="w-9 h-9 rounded-full bg-maroon-800/5 flex items-center justify-center text-maroon-800 group-hover:bg-maroon-800 group-hover:text-gold-300 transition-colors">
+                                        <i data-lucide="flame" class="w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <h4 class="font-serif text-2xl font-bold text-maroon-800 mb-2">
+                                    Bhajan Jamming &amp; Maha Aarti
+                                </h4>
+                                <p class="text-sm text-maroon-900/75 leading-relaxed">
+                                    Begin the wedding festivities with soulful devotional melodies, collective chanting, and divine blessings of Shri Krishna.
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-gold-400/25 flex items-center gap-1.5 text-xs text-maroon-800/70">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-600"></i>
+                                <span>Maheshwari Bhawan, Kamal Vihar</span>
+                            </div>
+                        </div>
+
+                        <!-- Event 1.2 -->
+                        <div class="ornate-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-gold-500 transition-all group">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ivory-200 text-maroon-800 text-xs font-semibold">
+                                        <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-600"></i>
+                                        3:00 PM
+                                    </span>
+                                    <div class="w-9 h-9 rounded-full bg-maroon-800/5 flex items-center justify-center text-maroon-800 group-hover:bg-maroon-800 group-hover:text-gold-300 transition-colors">
+                                        <i data-lucide="gift" class="w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <h4 class="font-serif text-2xl font-bold text-maroon-800 mb-2">
+                                    Mayra
+                                </h4>
+                                <p class="text-sm text-maroon-900/75 leading-relaxed">
+                                    A cherished Marwari maternal ceremony honoring family bonds, warmth, traditional folk songs, and ancestral blessings.
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-gold-400/25 flex items-center gap-1.5 text-xs text-maroon-800/70">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-600"></i>
+                                <span>Maheshwari Bhawan, Kamal Vihar</span>
+                            </div>
+                        </div>
+
+                        <!-- Event 1.3 -->
+                        <div class="ornate-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-gold-500 transition-all group">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ivory-200 text-maroon-800 text-xs font-semibold">
+                                        <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-600"></i>
+                                        8:00 PM
+                                    </span>
+                                    <div class="w-9 h-9 rounded-full bg-maroon-800/5 flex items-center justify-center text-maroon-800 group-hover:bg-maroon-800 group-hover:text-gold-300 transition-colors">
+                                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <h4 class="font-serif text-2xl font-bold text-maroon-800 mb-2">
+                                    Grand Reception
+                                </h4>
+                                <p class="text-sm text-maroon-900/75 leading-relaxed">
+                                    An evening of royal elegance, celebratory toasts, music, and a lavish dinner feast welcoming loved ones from near and far.
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-gold-400/25 flex items-center gap-1.5 text-xs text-maroon-800/70">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-600"></i>
+                                <span>Maheshwari Bhawan, Kamal Vihar</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DAY 2 BLOCK -->
+                <div id="block-day2" class="event-day-block transition-all duration-500">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="px-4 py-1.5 rounded-full bg-maroon-800 text-gold-300 text-xs uppercase tracking-[0.2em] font-semibold">
+                            Day 02
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-maroon-900">
+                            Sunday, March 14, 2027
+                        </h3>
+                        <div class="h-[1px] flex-1 bg-gold-400/50 hidden sm:block"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Event 2.1 -->
+                        <div class="ornate-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between hover:border-gold-500 transition-all group">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ivory-200 text-maroon-800 text-xs font-semibold">
+                                        <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-600"></i>
+                                        9:00 AM
+                                    </span>
+                                    <div class="w-10 h-10 rounded-full bg-maroon-800/5 flex items-center justify-center text-maroon-800 group-hover:bg-maroon-800 group-hover:text-gold-300 transition-colors">
+                                        <i data-lucide="crown" class="w-5 h-5"></i>
+                                    </div>
+                                </div>
+                                <h4 class="font-serif text-2xl sm:text-3xl font-bold text-maroon-800 mb-2">
+                                    Royal Baraat
+                                </h4>
+                                <p class="text-sm text-maroon-900/75 leading-relaxed">
+                                    Dhol beats, vibrant turbans, and jubilant dancing as Prakhar arrives in regal splendor with family and friends to wed his bride.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-gold-400/25 flex items-center gap-1.5 text-xs text-maroon-800/70">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-600"></i>
+                                <span>Maheshwari Bhawan, Kamal Vihar, Dunda, Raipur</span>
+                            </div>
+                        </div>
+
+                        <!-- Event 2.2 -->
+                        <div class="ornate-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between border-gold-500/80 bg-gradient-to-br from-white to-ivory-100/90 hover:shadow-xl transition-all group">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-maroon-800 text-gold-300 text-xs font-semibold">
+                                        <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-300"></i>
+                                        12:00 PM • Shubh Muhurat
+                                    </span>
+                                    <div class="w-10 h-10 rounded-full bg-maroon-800 text-gold-300 flex items-center justify-center shadow-sm">
+                                        <i data-lucide="heart" class="w-5 h-5"></i>
+                                    </div>
+                                </div>
+                                <h4 class="font-serif text-2xl sm:text-3xl font-bold text-maroon-800 mb-2">
+                                    Shubh Phere
+                                </h4>
+                                <p class="text-sm text-maroon-900/75 leading-relaxed">
+                                    Around the sacred Agni, Prakhar &amp; Rashi take seven eternal vows of companionship, harmony, and love under the Vedic mandap.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-gold-400/25 flex items-center gap-1.5 text-xs text-maroon-800/70">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-600"></i>
+                                <span>Main Mandap, Maheshwari Bhawan, Raipur</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROYAL VENUE & DIRECTIONS SECTION -->
+    <section id="venue" class="py-16 sm:py-24 px-4 sm:px-6 bg-ivory-100/70 border-t border-gold-400/30">
+        <div class="max-w-5xl mx-auto reveal">
+            <div class="ornate-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <!-- Left Details -->
+                <div class="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center">
+                    <p class="text-xs uppercase tracking-[0.28em] text-gold-600 font-semibold mb-2">The Wedding Destination</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-maroon-800 mb-4">
+                        Maheshwari Bhawan
+                    </h2>
+                    <p class="text-base sm:text-lg font-medium text-maroon-900 mb-2">
+                        Kamal Vihar, Dunda, Raipur, Chhattisgarh
+                    </p>
+                    <p class="text-sm text-maroon-900/75 leading-relaxed mb-8">
+                        All wedding ceremonies, festivities, and meals will be hosted at Maheshwari Bhawan, Kamal Vihar. Ample parking and warm hospitality await all our esteemed guests.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Maheshwari+Bhawan+Kamal+Vihar+Dunda+Raipur" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-full bg-maroon-800 hover:bg-maroon-900 text-ivory-50 text-xs sm:text-sm uppercase tracking-[0.15em] font-medium shadow-md transition-all inline-flex items-center gap-2 active:scale-95">
+                            <i data-lucide="navigation" class="w-4 h-4 text-gold-300"></i>
+                            <span>Open in Google Maps</span>
+                        </a>
+                        <button onclick="copyVenueAddress()" class="px-5 py-3.5 rounded-full bg-ivory-50 hover:bg-ivory-200 text-maroon-900 text-xs sm:text-sm uppercase tracking-[0.15em] font-medium border border-gold-500/50 transition-all inline-flex items-center gap-2 active:scale-95">
+                            <i data-lucide="copy" class="w-4 h-4 text-gold-600"></i>
+                            <span id="copy-address-text">Copy Address</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Map Preview Card -->
+                <div class="lg:col-span-5 bg-maroon-900 relative min-h-[280px] sm:min-h-[340px] flex flex-col items-center justify-center p-8 text-center text-ivory-50 border-t lg:border-t-0 lg:border-l border-gold-400/40">
+                    <!-- Decorative Map Grid Overlay -->
+                    <div class="absolute inset-0 opacity-15" style="background-image: linear-gradient(#D4AF37 1px, transparent 1px), linear-gradient(90deg, #D4AF37 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+                    <div class="relative z-10 flex flex-col items-center">
+                        <div class="w-16 h-16 rounded-full bg-maroon-800 border-2 border-gold-400 flex items-center justify-center mb-4 shadow-xl animate-bounce">
+                            <i data-lucide="map-pin" class="w-7 h-7 text-gold-300"></i>
+                        </div>
+                        <span class="text-xs uppercase tracking-[0.25em] text-gold-300 font-semibold mb-1">Raipur • Chhattisgarh</span>
+                        <h3 class="font-serif text-2xl font-semibold text-ivory-50 mb-2">Kamal Vihar, Dunda</h3>
+                        <p class="text-xs text-ivory-200/75 max-w-xs mb-5">
+                            Tap below for turn-by-turn GPS navigation directly to the venue gates.
+                        </p>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Maheshwari+Bhawan+Kamal+Vihar+Dunda+Raipur" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-[0.2em] text-gold-300 hover:text-white underline underline-offset-4 font-semibold flex items-center gap-1">
+                            <span>Get Directions</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIGITAL RSVP & GUEST BLESSINGS WALL -->
+    <section id="rsvp" class="py-20 sm:py-28 px-4 sm:px-6 relative">
+        <div class="max-w-6xl mx-auto reveal">
+            <div class="text-center mb-14">
+                <p class="text-xs uppercase tracking-[0.3em] text-gold-600 font-semibold mb-2">With Warm Regards</p>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-maroon-800 mb-3">
+                    RSVP &amp; Ashirwad
+                </h2>
+                <p class="text-sm sm:text-base text-maroon-900/75 max-w-xl mx-auto">
+                    Your presence is the greatest gift. Please confirm your attendance and leave your heartfelt blessings for Prakhar &amp; Rashi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Column: Interactive RSVP Form & Rajesh Bagri Contact -->
+                <div class="lg:col-span-6 space-y-6">
+                    <!-- Direct RSVP Contact Card (Rajesh Bagri) -->
+                    <div class="ornate-card rounded-2xl p-6 sm:p-7 bg-gradient-to-r from-maroon-900 to-maroon-800 text-ivory-50 border-gold-400/70">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-[0.25em] text-gold-300 font-semibold">RSVP &amp; Hospitality Desk</p>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ivory-50 mt-0.5">Rajesh Bagri</h3>
+                                <p class="text-xs text-ivory-200/80 mt-1">Bagri Family • Raipur</p>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <a href="https://wa.me/?text=Jai%20Shri%20Krishna%20Rajesh%20ji!%20Confirming%20our%20presence%20for%20Prakhar%20%26%20Rashi's%20wedding%20on%20March%2013-14%2C%202027%20at%20Maheshwari%20Bhawan%2C%20Raipur." target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 shadow-md transition-all active:scale-95">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                    <span>WhatsApp RSVP</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Digital RSVP Form -->
+                    <form id="rsvp-form" onsubmit="handleRSVPSubmit(event)" class="ornate-card rounded-2xl p-6 sm:p-8 space-y-5">
+                        <h3 class="font-serif text-2xl font-bold text-maroon-800 border-b border-gold-400/30 pb-3">
+                            Confirm Your Presence
+                        </h3>
+
+                        <div>
+                            <label for="guest-name" class="block text-xs uppercase tracking-[0.15em] font-semibold text-maroon-900 mb-1.5">
+                                Your Full Name *
+                            </label>
+                            <input type="text" id="guest-name" required placeholder="e.g., Shri Rameshwar Maheshwari & Family" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-gold-400/50 text-maroon-950 text-sm focus:outline-none focus:border-maroon-800 focus:ring-1 focus:ring-maroon-800 transition-colors">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="guest-attendance" class="block text-xs uppercase tracking-[0.15em] font-semibold text-maroon-900 mb-1.5">
+                                    Will You Join Us? *
+                                </label>
+                                <select id="guest-attendance" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-gold-400/50 text-maroon-950 text-sm focus:outline-none focus:border-maroon-800">
+                                    <option value="Joyfully Attending">Joyfully Attending</option>
+                                    <option value="Attending Day 1 Only">Attending Day 1 (Mar 13)</option>
+                                    <option value="Attending Day 2 Only">Attending Day 2 (Mar 14)</option>
+                                    <option value="Sending Blessings from Afar">Sending Blessings from Afar</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="guest-count" class="block text-xs uppercase tracking-[0.15em] font-semibold text-maroon-900 mb-1.5">
+                                    Number of Guests
+                                </label>
+                                <select id="guest-count" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-gold-400/50 text-maroon-950 text-sm focus:outline-none focus:border-maroon-800">
+                                    <option value="1 Guest">1 Guest</option>
+                                    <option value="2 Guests" selected>2 Guests</option>
+                                    <option value="3 Guests">3 Guests</option>
+                                    <option value="4 Guests">4 Guests</option>
+                                    <option value="5+ Family Members">5+ Family Members</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="guest-blessing" class="block text-xs uppercase tracking-[0.15em] font-semibold text-maroon-900 mb-1.5">
+                                Blessing / Note for Prakhar &amp; Rashi *
+                            </label>
+                            <textarea id="guest-blessing" rows="3" required placeholder="Write your warm wishes and blessings for the couple..." class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-gold-400/50 text-maroon-950 text-sm focus:outline-none focus:border-maroon-800 focus:ring-1 focus:ring-maroon-800 transition-colors"></textarea>
+                        </div>
+
+                        <div class="pt-1 flex flex-col sm:flex-row gap-3">
+                            <button type="submit" class="flex-1 py-3.5 px-6 rounded-full bg-maroon-800 hover:bg-maroon-900 text-ivory-50 text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold shadow-md transition-all flex items-center justify-center gap-2 active:scale-95">
+                                <i data-lucide="send" class="w-4 h-4 text-gold-300"></i>
+                                <span>Submit RSVP &amp; Blessing</span>
+                            </button>
+                        </div>
+
+                        <!-- Inline Confirmation Toast -->
+                        <div id="rsvp-feedback" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="font-semibold">Jai Shri Krishna! Your RSVP has been recorded.</p>
+                                <p class="text-emerald-800/85 mt-0.5">Your blessing has also been added to the Ashirwad Wall. You can also forward it directly to Rajesh Bagri via WhatsApp.</p>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right Column: Guest Ashirwad (Blessings) Wall -->
+                <div class="lg:col-span-6">
+                    <div class="ornate-card rounded-2xl p-6 sm:p-8">
+                        <div class="flex items-center justify-between border-b border-gold-400/30 pb-4 mb-6">
+                            <div>
+                                <h3 class="font-serif text-2xl font-bold text-maroon-800">Ashirwad Wall</h3>
+                                <p class="text-xs text-maroon-900/70">Heartfelt wishes from family &amp; friends</p>
+                            </div>
+                            <span id="blessing-counter" class="px-3 py-1 rounded-full bg-ivory-200 text-maroon-800 text-xs font-semibold">
+                                3 Blessings
+                            </span>
+                        </div>
+
+                        <!-- Scrollable Blessings List -->
+                        <div id="blessings-list" class="space-y-4 max-h-[460px] overflow-y-auto pr-1">
+                            <!-- Initial Blessing 1 -->
+                            <div class="p-4 sm:p-5 rounded-xl bg-ivory-50/90 border border-gold-400/35">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="font-serif text-lg font-bold text-maroon-800">Bagri &amp; Rajdev Elders</span>
+                                    <span class="text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-maroon-800/10 text-maroon-800 font-medium">Blessings</span>
+                                </div>
+                                <p class="text-sm text-maroon-900/80 italic leading-relaxed">
+                                    “May Shri Krishna shower endless happiness, prosperity, and harmony upon Prakhar and Rashi as they embark on this sacred lifelong bond.”
+                                </p>
+                            </div>
+
+                            <!-- Initial Blessing 2 -->
+                            <div class="p-4 sm:p-5 rounded-xl bg-ivory-50/90 border border-gold-400/35">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="font-serif text-lg font-bold text-maroon-800">Maheshwari Samaj Friends, Raipur</span>
+                                    <span class="text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-800/10 text-emerald-900 font-medium">Joyfully Attending</span>
+                                </div>
+                                <p class="text-sm text-maroon-900/80 italic leading-relaxed">
+                                    “Heartiest congratulations to both families! Excited for the Bhajan Jamming, Mayra, and Royal Baraat at Maheshwari Bhawan.”
+                                </p>
+                            </div>
+
+                            <!-- Initial Blessing 3 -->
+                            <div class="p-4 sm:p-5 rounded-xl bg-ivory-50/90 border border-gold-400/35">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="font-serif text-lg font-bold text-maroon-800">Cousins Squad</span>
+                                    <span class="text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-800/10 text-emerald-900 font-medium">Joyfully Attending</span>
+                                </div>
+                                <p class="text-sm text-maroon-900/80 italic leading-relaxed">
+                                    “Counting down the days to March 13 &amp; 14! Wishing Prakhar bhaiya and Rashi bhabhi a lifetime of laughter and love.”
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-maroon-950 text-ivory-100 py-14 px-4 sm:px-6 text-center border-t-2 border-gold-400/60">
+        <div class="max-w-2xl mx-auto">
+            <p class="text-xs uppercase tracking-[0.35em] text-gold-300 font-semibold mb-3">
+                ॥ Jai Shri Krishna ॥
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory-50 mb-2">
+                Prakhar &amp; Rashi
+            </h2>
+            <p class="text-xs sm:text-sm tracking-[0.2em] uppercase text-ivory-200/75 mb-6">
+                March 13 – 14, 2027 • Maheshwari Bhawan, Kamal Vihar, Raipur
+            </p>
+
+            <div class="w-16 h-[1px] bg-gold-400/40 mx-auto my-6"></div>
+
+            <p class="font-serif italic text-lg text-gold-300/90">
+                With warm regards &amp; awaiting your gracious presence,
+            </p>
+            <p class="text-sm font-medium text-ivory-100 mt-1">
+                Bagri &amp; Rajdev Families • RSVP: Rajesh Bagri
+            </p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR COUNTDOWN, ICS CALENDAR DOWNLOAD, RSVP & ANIMATIONS -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Live Countdown Timer to March 13, 2027 at 10:00 AM IST (+05:30)
+        const weddingTargetDate = new Date("2027-03-13T10:00:00+05:30").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingTargetDate - now;
+
+            if (distance <= 0) {
+                document.getElementById("cd-days").textContent = "00";
+                document.getElementById("cd-hours").textContent = "00";
+                document.getElementById("cd-minutes").textContent = "00";
+                document.getElementById("cd-seconds").textContent = "00";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+            document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+            document.getElementById("cd-minutes").textContent = String(minutes).padStart(2, "0");
+            document.getElementById("cd-seconds").textContent = String(seconds).padStart(2, "0");
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 2. Interactive Day Filter for Itinerary
+        function filterEvents(day) {
+            const day1Block = document.getElementById("block-day1");
+            const day2Block = document.getElementById("block-day2");
+            const tabs = document.querySelectorAll(".filter-tab");
+
+            tabs.forEach(tab => {
+                tab.classList.remove("bg-maroon-800", "text-ivory-50", "shadow-sm");
+                tab.classList.add("text-maroon-900");
+            });
+
+            const activeTab = document.getElementById(`tab-${day}`);
+            activeTab.classList.add("bg-maroon-800", "text-ivory-50", "shadow-sm");
+            activeTab.classList.remove("text-maroon-900");
+
+            if (day === "all") {
+                day1Block.style.display = "block";
+                day2Block.style.display = "block";
+            } else if (day === "day1") {
+                day1Block.style.display = "block";
+                day2Block.style.display = "none";
+            } else if (day === "day2") {
+                day1Block.style.display = "none";
+                day2Block.style.display = "block";
+            }
+        }
+
+        // 3. Generate & Download .ICS Calendar File ("Save the Date")
+        function downloadICS() {
+            const icsContent = [
+                "BEGIN:VCALENDAR",
+                "VERSION:2.0",
+                "PRODID:-//Bagri & Rajdev Families//Prakhar & Rashi Wedding//EN",
+                "CALSCALE:GREGORIAN",
+                "BEGIN:VEVENT",
+                "SUMMARY:Prakhar & Rashi Wedding Celebrations (Bagri & Rajdev Families)",
+                "DTSTART:20270313T043000Z", // 10:00 AM IST on March 13, 2027
+                "DTEND:20270314T093000Z",   // 3:00 PM IST on March 14, 2027
+                "LOCATION:Maheshwari Bhawan, Kamal Vihar, Dunda, Raipur, Chhattisgarh",
+                "DESCRIPTION:Jai Shri Krishna! You are cordially invited to the royal wedding celebrations of Prakhar Bagri & Rashi Rajdev.\\n\\nDay 1 (Sat, Mar 13, 2027):\\n- 10:00 AM: Bhajan Jamming & Maha Aarti\\n- 3:00 PM: Mayra\\n- 8:00 PM: Grand Reception\\n\\nDay 2 (Sun, Mar 14, 2027):\\n- 9:00 AM: Royal Baraat\\n- 12:00 PM: Shubh Phere\\n\\nRSVP: Rajesh Bagri",
+                "STATUS:CONFIRMED",
+                "END:VEVENT",
+                "END:VCALENDAR"
+            ].join("\r\n");
+
+            const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.setAttribute("download", "Prakhar_and_Rashi_Wedding_2027.ics");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        // 4. Copy Venue Address with Fallback
+        function copyVenueAddress() {
+            const address = "Maheshwari Bhawan, Kamal Vihar, Dunda, Raipur, Chhattisgarh";
+            const textArea = document.createElement("textarea");
+            textArea.value = address;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand("copy");
+                const label = document.getElementById("copy-address-text");
+                label.textContent = "Address Copied!";
+                setTimeout(() => {
+                    label.textContent = "Copy Address";
+                }, 2500);
+            } catch (err) {
+                console.error("Copy failed", err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // 5. Interactive RSVP & Ashirwad Wall Submission
+        let blessingCount = 3;
+
+        function handleRSVPSubmit(e) {
+            e.preventDefault();
+
+            const nameInput = document.getElementById("guest-name");
+            const attendanceInput = document.getElementById("guest-attendance");
+            const countInput = document.getElementById("guest-count");
+            const blessingInput = document.getElementById("guest-blessing");
+
+            const guestName = nameInput.value.trim();
+            const attendance = attendanceInput.value;
+            const guestCount = countInput.value;
+            const blessingText = blessingInput.value.trim();
+
+            if (!guestName || !blessingText) return;
+
+            // Create new blessing card element safely
+            const list = document.getElementById("blessings-list");
+            const card = document.createElement("div");
+            card.className = "p-4 sm:p-5 rounded-xl bg-white border border-gold-500/60 shadow-sm transition-all";
+
+            const headerDiv = document.createElement("div");
+            headerDiv.className = "flex flex-wrap items-center justify-between gap-2 mb-1.5";
+
+            const nameSpan = document.createElement("span");
+            nameSpan.className = "font-serif text-lg font-bold text-maroon-800";
+            nameSpan.textContent = `${guestName} (${guestCount})`;
+
+            const badgeSpan = document.createElement("span");
+            badgeSpan.className = "text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-800/10 text-emerald-900 font-medium";
+            badgeSpan.textContent = attendance;
+
+            headerDiv.appendChild(nameSpan);
+            headerDiv.appendChild(badgeSpan);
+
+            const quoteP = document.createElement("p");
+            quoteP.className = "text-sm text-maroon-900/85 italic leading-relaxed";
+            quoteP.textContent = `“${blessingText}”`;
+
+            card.appendChild(headerDiv);
+            card.appendChild(quoteP);
+
+            // Prepend to top of Ashirwad wall
+            list.insertBefore(card, list.firstChild);
+
+            // Update counter
+            blessingCount += 1;
+            document.getElementById("blessing-counter").textContent = `${blessingCount} Blessings`;
+
+            // Show confirmation toast
+            const feedback = document.getElementById("rsvp-feedback");
+            feedback.classList.remove("hidden");
+
+            // Reset form
+            document.getElementById("rsvp-form").reset();
+        }
+
+        // 6. Smooth Scroll Reveal Observer
+        const revealElements = document.querySelectorAll(".reveal");
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
